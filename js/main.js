@@ -152,6 +152,8 @@ function initCounters() {
 function animateCounter(el) {
   const target = parseInt(el.getAttribute('data-count'));
   const suffix = el.getAttribute('data-suffix') || '';
+  const decimals = parseInt(el.getAttribute('data-decimals') || '0');
+  const divisor = Math.pow(10, decimals);
   const duration = 2000;
   const start = performance.now();
 
@@ -161,12 +163,20 @@ function animateCounter(el) {
     const eased = 1 - Math.pow(1 - progress, 3);
     const current = Math.floor(eased * target);
 
-    el.textContent = current.toLocaleString() + suffix;
+    if (decimals > 0) {
+      el.textContent = (current / divisor).toFixed(decimals) + suffix;
+    } else {
+      el.textContent = current.toLocaleString() + suffix;
+    }
 
     if (progress < 1) {
       requestAnimationFrame(update);
     } else {
-      el.textContent = target.toLocaleString() + suffix;
+      if (decimals > 0) {
+        el.textContent = (target / divisor).toFixed(decimals) + suffix;
+      } else {
+        el.textContent = target.toLocaleString() + suffix;
+      }
     }
   }
 
@@ -185,10 +195,11 @@ function initTestimonialSlider() {
 
   let currentIndex = 0;
   let cardsPerView = getCardsPerView();
-  const totalSlides = Math.ceil(cards.length / cardsPerView);
+  let totalSlides = Math.ceil(cards.length / cardsPerView);
 
-  // Create dots
-  if (dotsContainer) {
+  function buildDots() {
+    if (!dotsContainer) return;
+    dotsContainer.innerHTML = '';
     for (let i = 0; i < totalSlides; i++) {
       const dot = document.createElement('div');
       dot.classList.add('dot');
@@ -197,6 +208,8 @@ function initTestimonialSlider() {
       dotsContainer.appendChild(dot);
     }
   }
+
+  buildDots();
 
   function getCardsPerView() {
     if (window.innerWidth <= 768) return 1;
@@ -273,6 +286,13 @@ function initTestimonialSlider() {
   // Handle resize
   window.addEventListener('resize', () => {
     cardsPerView = getCardsPerView();
+    totalSlides = Math.ceil(cards.length / cardsPerView);
+    buildDots();
+    clearInterval(autoPlay);
+    autoPlay = setInterval(() => {
+      if (currentIndex < totalSlides - 1) goToSlide(currentIndex + 1);
+      else goToSlide(0);
+    }, 5000);
     goToSlide(0);
   });
 }
@@ -281,8 +301,10 @@ function initTestimonialSlider() {
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
       e.preventDefault();
-      const target = document.querySelector(anchor.getAttribute('href'));
+      const target = document.querySelector(href);
       if (target) {
         const offsetTop = target.offsetTop - 80;
         window.scrollTo({
