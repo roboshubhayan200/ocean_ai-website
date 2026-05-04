@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read real success stories from NutriVita Wellness clients. See how personalized nutrition plans have transformed lives, improved health, and achieved lasting results.">
+  <meta name="keywords" content="nutrition testimonials, client reviews, weight loss success stories, dietitian reviews, health transformation">
+  <title>Client Testimonials - NutriVita Wellness | Real Stories, Real Results</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .testimonials-full-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .testimonial-full-card {
+      background: var(--bg-white);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-medium);
+      border: 1px solid var(--border-light);
+      position: relative;
+    }
+
+    .testimonial-full-card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-lighter);
+      transform: translateY(-5px);
+    }
+
+    .testimonial-full-card .quote-icon {
+      font-family: var(--font-heading);
+      font-size: 5rem;
+      color: var(--primary-lighter);
+      opacity: 0.15;
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      line-height: 1;
+    }
+
+    .testimonial-full-card .rating {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+      color: var(--accent-light);
+      font-size: 1.1rem;
+    }
+
+    .testimonial-full-card .plan-badge {
+      display: inline-block;
+      background: rgba(82, 183, 136, 0.1);
+      color: var(--primary);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-full-card .text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-medium);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .testimonial-full-card .author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .testimonial-full-card .author img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary-lighter);
+    }
+
+    .testimonial-full-card .author-info h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+    }
+
+    .testimonial-full-card .author-info p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    .testimonial-full-card .result-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, rgba(82, 183, 136, 0.1), rgba(212, 163, 115, 0.1));
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .video-testimonial {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      cursor: pointer;
+    }
+
+    .video-testimonial img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .video-testimonial:hover img {
+      transform: scale(1.05);
+    }
+
+    .video-testimonial .play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--primary);
+      transition: all var(--transition-fast);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .video-testimonial:hover .play-btn {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: var(--primary-lighter);
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .testimonials-full-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="loader">
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <p>NutriVita</p>
+    </div>
+  </div>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <div class="page-transition-overlay"></div>
+
+  <header class="header scrolled">
+    <div class="container">
+      <a href="index.html" class="logo" style="color: var(--primary-dark);">
+        <div class="logo-icon">🌿</div>
+        NutriVita
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Plans</a>
+        <a href="testimonials.html" class="active">Testimonials</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html" class="nav-cta">Book Free Consult</a>
+      </nav>
+      <div class="menu-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <section class="page-header">
+      <div class="container">
+        <h1 class="reveal">Client Success Stories</h1>
+        <p class="reveal stagger-1">Real people. Real results. See how NutriVita has transformed lives through personalized nutrition.</p>
+        <div class="breadcrumb reveal stagger-2">
+          <a href="index.html">Home</a>
+          <span class="separator">/</span>
+          <span>Testimonials</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Counter Banner -->
+    <section class="counter-section">
+      <div class="container">
+        <div class="counter-grid">
+          <div class="counter-item reveal stagger-1">
+            <span class="counter-number" data-count="5000" data-suffix="+">0</span>
+            <span class="counter-label">Clients Transformed</span>
+          </div>
+          <div class="counter-item reveal stagger-2">
+            <span class="counter-number" data-count="4" data-suffix=".9">0</span>
+            <span class="counter-label">Average Rating</span>
+          </div>
+          <div class="counter-item reveal stagger-3">
+            <span class="counter-number" data-count="98" data-suffix="%">0</span>
+            <span class="counter-label">Would Recommend</span>
+          </div>
+          <div class="counter-item reveal stagger-4">
+            <span class="counter-number" data-count="92" data-suffix="%">0</span>
+            <span class="counter-label">Achieve Goals</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Testimonial -->
+    <section class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image-wrapper reveal-left">
+            <div class="video-testimonial">
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80" alt="Jennifer Adams - NutriVita client doing yoga" loading="lazy">
+              <div class="play-btn">&#9654;</div>
+            </div>
+          </div>
+
+          <div class="about-content reveal-right">
+            <span class="section-label">Featured Story</span>
+            <h2>Jennifer's 30-Pound Transformation</h2>
+            <p>"Before NutriVita, I had tried every diet imaginable. Keto, paleo, intermittent fasting — nothing stuck. I was frustrated, exhausted, and honestly, I'd given up on ever feeling good about my health."</p>
+            <p>"Working with my NutriVita dietitian changed everything. Instead of another restrictive diet, she helped me understand my body, my cravings, and how to build a sustainable eating lifestyle. In 4 months, I lost 30 pounds — but more importantly, I <strong>gained</strong> confidence, energy, and a love for cooking."</p>
+            <p style="font-weight: 600; color: var(--primary);">— Jennifer Adams, Premium Plan Member</p>
+            <div style="display: flex; gap: 20px; margin-top: 24px;">
+              <div class="about-stat" style="flex: 1;">
+                <span class="count" style="font-size: 1.5rem;">30 lbs</span>
+                <span class="text">Weight Lost</span>
+              </div>
+              <div class="about-stat" style="flex: 1;">
+                <span class="count" style="font-size: 1.5rem;">4 mo</span>
+                <span class="text">Timeline</span>
+              </div>
+              <div class="about-stat" style="flex: 1;">
+                <span class="count" style="font-size: 1.5rem;">1 yr+</span>
+                <span class="text">Maintained</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Testimonials -->
+    <section class="section bg-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label reveal">Client Reviews</span>
+          <h2 class="section-title reveal stagger-1">Stories That Inspire</h2>
+          <p class="section-subtitle reveal stagger-2">Every journey is unique. Here's what our clients have to say about their experience with NutriVita.</p>
+        </div>
+
+        <div class="testimonials-full-grid">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-full-card reveal stagger-1">
+            <div class="quote-icon">&ldquo;</div>
+            <div class="rating">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            <span class="plan-badge">Premium Plan</span>
+            <p class="text">NutriVita completely changed my relationship with food. I lost 30 pounds in 4 months and I've never felt better. The meal plans are delicious and easy to follow. My energy levels are through the roof!</p>
+            <div class="author">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80" alt="Jennifer Adams" loading="lazy">
+              <div class="author-info">
+                <h4>Jennifer Adams</h4>
+                <p>Marketing Manager, San Francisco</p>
+              </div>
+            </div>
+            <div class="result-tag">&#127942; Lost 30 lbs in 4 months</div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-full-card reveal stagger-2">
+            <div class="quote-icon">&ldquo;</div>
+            <div class="rating">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            <span class="plan-badge">Elite Plan</span>
+            <p class="text">As a busy tech executive, I needed something that fits my hectic schedule. My NutriVita dietitian created a plan that works with back-to-back meetings, travel, and late nights. I've lost 20 pounds and my cholesterol is finally in check.</p>
+            <div class="author">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80" alt="Marcus Chen" loading="lazy">
+              <div class="author-info">
+                <h4>Marcus Chen</h4>
+                <p>VP of Engineering, Palo Alto</p>
+              </div>
+            </div>
+            <div class="result-tag">&#128200; Cholesterol normalized in 3 months</div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-full-card reveal stagger-1">
+            <div class="quote-icon">&ldquo;</div>
+            <div class="rating">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            <span class="plan-badge">Premium Plan</span>
+            <p class="text">Managing my Type 2 diabetes through nutrition seemed impossible until I found NutriVita. My A1C dropped from 8.2 to 6.1 in just 6 months. My doctor was amazed, and I feel like a completely different person.</p>
+            <div class="author">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&q=80" alt="Rachel Thompson" loading="lazy">
+              <div class="author-info">
+                <h4>Rachel Thompson</h4>
+                <p>Retired Teacher, Oakland</p>
+              </div>
+            </div>
+            <div class="result-tag">&#129657; A1C: 8.2 &rarr; 6.1</div>
+          </div>
+
+          <!-- Testimonial 4 -->
+          <div class="testimonial-full-card reveal stagger-2">
+            <div class="quote-icon">&ldquo;</div>
+            <div class="rating">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            <span class="plan-badge">Elite Plan</span>
+            <p class="text">The family nutrition plan was exactly what we needed. My kids are now excited about eating healthy, and family dinners have become something we all look forward to. Even my picky eater is trying new foods!</p>
+            <div class="author">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&q=80" alt="Laura Fernandez" loading="lazy">
+              <div class="author-info">
+                <h4>Laura Fernandez</h4>
+                <p>Mother of 3, San Jose</p>
+              </div>
+            </div>
+            <div class="result-tag">&#128106; Whole family eating healthier</div>
+          </div>
+
+          <!-- Testimonial 5 -->
+          <div class="testimonial-full-card reveal stagger-1">
+            <div class="quote-icon">&ldquo;</div>
+            <div class="rating">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            <span class="plan-badge">Elite Plan</span>
+            <p class="text">As a competitive marathon runner, nutrition is crucial for performance. My NutriVita plan helped me shave 12 minutes off my marathon time. The race-day fueling strategy was a total game-changer.</p>
+            <div class="author">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&q=80" alt="David Park" loading="lazy">
+              <div class="author-info">
+                <h4>David Park</h4>
+                <p>Marathon Runner, Berkeley</p>
+              </div>
+            </div>
+            <div class="result-tag">&#127939; 12 min faster marathon PR</div>
+          </div>
+
+          <!-- Testimonial 6 -->
+          <div class="testimonial-full-card reveal stagger-2">
+            <div class="quote-icon">&ldquo;</div>
+            <div class="rating">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            <span class="plan-badge">Premium Plan</span>
+            <p class="text">After years of yo-yo dieting, NutriVita taught me how to eat sustainably. I've maintained my goal weight for over a year now, and I actually enjoy cooking. This is the real deal — no gimmicks, just results.</p>
+            <div class="author">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&q=80" alt="Sarah Kim" loading="lazy">
+              <div class="author-info">
+                <h4>Sarah Kim</h4>
+                <p>Graphic Designer, LA</p>
+              </div>
+            </div>
+            <div class="result-tag">&#127775; 1+ year at goal weight</div>
+          </div>
+
+          <!-- Testimonial 7 -->
+          <div class="testimonial-full-card reveal stagger-1">
+            <div class="quote-icon">&ldquo;</div>
+            <div class="rating">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            <span class="plan-badge">Starter Plan</span>
+            <p class="text">I started with the Starter plan thinking I'd just try it for a month. Six months later, I've upgraded to Premium because the results speak for themselves. Down 45 pounds and finally off blood pressure medication.</p>
+            <div class="author">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&q=80" alt="Robert Williams" loading="lazy">
+              <div class="author-info">
+                <h4>Robert Williams</h4>
+                <p>Construction Manager, Sacramento</p>
+              </div>
+            </div>
+            <div class="result-tag">&#128170; Off blood pressure meds</div>
+          </div>
+
+          <!-- Testimonial 8 -->
+          <div class="testimonial-full-card reveal stagger-2">
+            <div class="quote-icon">&ldquo;</div>
+            <div class="rating">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            <span class="plan-badge">Premium Plan</span>
+            <p class="text">As someone with PCOS, finding the right nutrition approach was critical. NutriVita's team understood my condition and created a plan that's helped regulate my hormones naturally. My cycles are regular for the first time in years.</p>
+            <div class="author">
+              <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=120&q=80" alt="Priya Sharma" loading="lazy">
+              <div class="author-info">
+                <h4>Priya Sharma</h4>
+                <p>Software Engineer, Seattle</p>
+              </div>
+            </div>
+            <div class="result-tag">&#128155; PCOS symptoms improved</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <h2 class="reveal">Ready to Write Your Success Story?</h2>
+        <p class="reveal stagger-1">Join thousands of satisfied clients who have transformed their health with NutriVita. Your journey starts with a free consultation.</p>
+        <div class="reveal stagger-2">
+          <a href="contact.html" class="btn btn-primary">Start Your Transformation</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="color: white;">
+            <div class="logo-icon">🌿</div>
+            NutriVita
+          </a>
+          <p>Expert nutrition counseling and personalized diet plans. Transform your health with evidence-based nutrition science.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="Twitter">tw</a>
+            <a href="#" aria-label="LinkedIn">li</a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Our Plans</a>
+            <a href="testimonials.html">Testimonials</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <div class="footer-links">
+            <a href="services.html">Meal Planning</a>
+            <a href="services.html">Weight Management</a>
+            <a href="services.html">Sports Nutrition</a>
+            <a href="services.html">Medical Nutrition</a>
+          </div>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="tel:+15559876543">+1 (555) 987-6543</a>
+            <a href="mailto:hello@nutrivita.com">hello@nutrivita.com</a>
+            <a href="#">742 Wellness Blvd, Suite 200<br>San Francisco, CA 94102</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 NutriVita Wellness. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,355 +1,596 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI-Powered Global Ocean Health Monitoring System</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
-    <style>
-        body {
-            margin: 0;
-            background: #0a0f1c;
-            font-family: 'Orbitron', sans-serif;
-            color: #fff;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 40px auto;
-            background: #101928;
-            border-radius: 32px;
-            box-shadow: 0 0 40px #00d1ff22;
-            padding: 32px;
-            display: grid;
-            grid-template-columns: 1fr 1.2fr 1fr;
-            grid-template-rows: 120px 1fr 1fr;
-            gap: 24px;
-        }
-        .header {
-            grid-column: 1 / 4;
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-        .header-logo {
-            width: 207px;
-            height: 162px;
-            border-radius: 50%;
-            background: #011223;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom:12px;
-        }
-        .header-title {
-            display: flex;
-            flex-direction: column;
-        }
-        .header-title h1 {
-            font-size: 2rem;
-            font-weight: bold;
-            margin: 0;
-            color: #66e2ff;
-        }
-        .header-title p {
-            font-size: 1rem;
-            color: #00d1ff;
-            margin: 4px 0 0 0;
-            letter-spacing: 2px;
-        }
-        .card {
-            background: #0d1321;
-            border-radius: 24px;
-            box-shadow: 0 0 16px #00d1ff11;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .card-title {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #66e2ff;
-            margin-bottom: 8px;
-        }
-        .metrics {
-            font-size: 1.1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .globe {
-            grid-row: 2 / 4;
-            grid-column: 2 / 3;
-            background: radial-gradient(circle at center, #011223 60%, #000);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-        .globe-img {
-            width: 340px;
-            height: 340px;
-            border-radius: 50%;
-            object-fit: cover;
-            box-shadow: 0 0 40px #00d1ff44;
-        }
-        .globe-label {
-            position: absolute;
-            top: 24px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #00d1ff;
-            color: #011223;
-            padding: 6px 18px;
-            border-radius: 16px;
-            font-weight: bold;
-            font-size: 1rem;
-            letter-spacing: 2px;
-        }
-        .health-metrics {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-        }
-        .metric-circle {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: #101928;
-            border: 4px solid #00d1ff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #ff7c43;
-        }
-        .background-gif {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-repeat: no-repeat;
-            background-size: cover;
-            z-index: 1;
-        }
-        .metric-circle.s5 {
-            border-color: #00d1ff;
-            color: #00d1ff;
-        }
-        .explain-bar {
-            height: 12px;
-            border-radius: 6px;
-            background: linear-gradient(90deg, #00d1ff 60%, #ff7c43 100%);
-            margin-bottom: 8px;
-        }
-        .alert {
-            background: #1e293b;
-            color: #ff7c43;
-            border-radius: 12px;
-            padding: 12px;
-            font-weight: bold;
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .chart-container {
-            background: #101928;
-            border-radius: 16px;
-            padding: 12px;
-            margin-bottom: 8px;
-        }
-        .chart-title {
-            color: #66e2ff;
-            font-size: 1rem;
-            margin-bottom: 4px;
-        }
-        .feature-label {
-            font-size: 0.95rem;
-            color: #7ce2ff;
-            margin-bottom: 2px;
-        }
-        video.background-video {
-            position: fixed;
-            top: 0;
-            left: 0;
-            min-width: 100vw;
-            min-height: 100vh;
-            width: auto;
-            height: auto;
-            z-index: 1;
-            object-fit: cover;
-            opacity: 0.25; /* Adjust for visibility */
-        }
-        /* Add to your <style> section */
-        .footer-center {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: fixed;
-            left: 0;
-            bottom: 24px; /* Adjust as needed */
-            z-index: 10;
-            background: transparent;
-            border: none;
-            position: relative;
-        }
-        button.globe-label {
-            background: #00d1ff;
-            color: #011223;
-            padding: 6px 18px;
-            border-radius: 16px;
-            font-weight: bold;
-            font-size: 1rem;
-            letter-spacing: 2px;
-            cursor: pointer;
-            border: none;
-            margin-top:24px;
-            margin-bottom: 10px;
-        }
-        button.globe-label:hover {
-            background: #0074d9;
-            z-index: 2;
-        }
-        button.ocean-ai-button {
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            position: absolute;
-            bottom: 215px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 188px;
-            z-index: 2;
-        }
-        button.ocean-ai-button:hover {
-            transform: translateX(-50%) scale(1.05);
-            box-shadow: 0 0 20px #00d1ff44;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NutriVita Wellness - Expert nutrition counseling and personalized diet plans. Transform your health with our certified dietitians and nutritionists.">
+  <meta name="keywords" content="nutritionist, dietitian, meal plans, weight loss, healthy eating, wellness, nutrition counseling">
+  <meta name="author" content="NutriVita Wellness">
+  <meta name="robots" content="index, follow">
 
-    </style>
+  <!-- Open Graph -->
+  <meta property="og:title" content="NutriVita Wellness - Transform Your Health Through Nutrition">
+  <meta property="og:description" content="Expert nutrition counseling and personalized diet plans by certified dietitians.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nutrivita-wellness.com">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NutriVita Wellness - Transform Your Health">
+  <meta name="twitter:description" content="Expert nutrition counseling and personalized diet plans.">
+
+  <title>NutriVita Wellness - Transform Your Health Through Nutrition</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalBusiness",
+    "name": "NutriVita Wellness",
+    "description": "Expert nutrition counseling and personalized diet plans",
+    "url": "https://nutrivita-wellness.com",
+    "telephone": "+1-555-987-6543",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "742 Wellness Boulevard, Suite 200",
+      "addressLocality": "San Francisco",
+      "addressRegion": "CA",
+      "postalCode": "94102"
+    },
+    "priceRange": "$$",
+    "medicalSpecialty": "Dietetics"
+  }
+  </script>
 </head>
 <body>
-    <video autoplay loop muted playsinline class="background-video">
-        <source src="oceans.mp4" type="video/mp4">
-        <!-- Optional: fallback text -->
-        Your browser does not support the video tag.
-    </video>
-    <div class="background-gif"></div>
-    <div class="container">
-        <div class="header">
-            <div class="header-title">
-                <h1>AI-POWERED GLOBAL OCEAN HEALTH MONITORING SYSTEM</h1>
-            </div>
-        </div>
-        <div class="card" style="grid-row:2/3;grid-column:1/2;">
-            <div class="card-title">SATELLITE DATA FEED</div>
-            <div class="metrics">
-                <div>SST <span style="float:right;">21,5°C</span></div>
-                <div>Salinity <span style="float:right;">35,2</span></div>
-                <div>Chlorophy II <span style="float:right;">0,7</span></div>
-            </div>
-        </div>
-        <div class="card chart-container" style="grid-row:3/4;grid-column:1/2;">
-            <div class="chart-title">SST OVER TIME</div>
-            <canvas id="chart1"></canvas>
-        </div>
-        <div class="globe">
-            <span class="globe-label">AI A1</span>
-            <button class="ocean-ai-button" id="ocean-ai-button"><img src="oceanai.jpeg" alt="Globe" class="globe-img"></button>
-        </div>
-        <div class="card" style="grid-row:2/3;grid-column:3/4;">
-            <div class="card-title">Ocean Health Metrics</div>
-            <div class="health-metrics">
-                <div class="metric-circle">62</div>
-                <div class="metric-circle s5">74</div>
-                <div style="color:#7ce2ff;font-size:1.1rem;">S5</div>
-            </div>
-            <div style="font-size:0.9rem;color:#7ce2ff;">AI powered analysis of data</div>
-        </div>
-        <div class="card" style="grid-row:3/4;grid-column:3/4;">
-            <div class="card-title">Explainability</div>
-            <div style="font-size:0.95rem;color:#7ce2ff;margin-bottom:8px;">Feature importance (SHAP)</div>
-            <div class="feature-label">Salinity</div>
-            <div class="explain-bar" style="width:90%;background:linear-gradient(90deg,#00d1ff 80%,#ff7c43 100%);"></div>
-            <div class="feature-label">SST</div>
-            <div class="explain-bar" style="width:70%;background:linear-gradient(90deg,#00d1ff 60%,#ff7c43 100%);"></div>
-            <div class="feature-label">Ocean Color</div>
-            <div class="explain-bar" style="width:50%;background:linear-gradient(90deg,#00d1ff 40%,#ff7c43 100%);"></div>
-            <div class="feature-label">Wind Speed</div>
-            <div class="explain-bar" style="width:30%;background:linear-gradient(90deg,#00d1ff 20%,#ff7c43 100%);"></div>
-        </div>
-        <div class="card alert" style="grid-row:4/5;grid-column:1/2;">
-            <span>🚨</span> Farh SST Alert
-        </div>
-        <div class="card alert" style="grid-row:4/5;grid-column:3/4;">
-            <span>⚠️</span> High SST Alert<br>
-            <span style="font-size:0.95rem;color:#fff;">Sea Surface &gt; 21,5°C detected</span>
-        </div>
-        <div class="card chart-container" style="grid-row:4/5;grid-column:2/3;">
-            <div class="chart-title">SST OVER TIME</div>
-            <canvas id="chart2"></canvas>
-        </div>
+
+  <!-- Loader -->
+  <div class="loader">
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <p>NutriVita</p>
     </div>
-    <script>
-        document.getElementById('ocean-ai-button').onclick = function() {
-            fetch('/recognize')
-                .then(response => response.json())
-                .then(data => console.log(data));
-        };
-        // Chart 1
-        new Chart(document.getElementById('chart1'), {
-            type: 'line',
-            data: {
-                labels: ["2021", "2022", "2023", "2024", "2025"],
-                datasets: [{
-                    label: 'SST',
-                    data: [6, 9, 17, 19, 21],
-                    borderColor: '#00d1ff',
-                    backgroundColor: '#00d1ff22',
-                    fill: true,
-                    tension: 0.4
-                }]
-            },
-            options: {
-                plugins: { legend: { display: false } },
-                scales: {
-                    x: { ticks: { color: '#7ce2ff' }, grid: { display: false } },
-                    y: { ticks: { color: '#7ce2ff' }, grid: { color: '#1e293b' } }
-                }
-            }
-        });
-        // Chart 2
-        new Chart(document.getElementById('chart2'), {
-            type: 'line',
-            data: {
-                labels: ["2001", "2003", "2005", "2007", "2009"],
-                datasets: [{
-                    label: 'SST',
-                    data: [18, 18.5, 19, 20, 21],
-                    borderColor: '#00d1ff',
-                    backgroundColor: '#00d1ff22',
-                    fill: true,
-                    tension: 0.4
-                }]
-            },
-            options: {
-                plugins: { legend: { display: false } },
-                scales: {
-                    x: { ticks: { color: '#7ce2ff' }, grid: { display: false } },
-                    y: { ticks: { color: '#7ce2ff' }, grid: { color: '#1e293b' } }
-                }
-            }
-        });
-    </script>
-    <footer class="footer-center">
-        <p style="font-size: 0.9rem; color: #7ce2ff;">Powered by RealtimeData • Realtime Global Ocean Ecosystem Monitoring</p>
-        <button class="globe-label" onclick="window.open('UX_design_dashboard.html', '_blank') ">Global Ocean Health detailed analysis</button>
-    </footer>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Page Transition -->
+  <div class="page-transition-overlay"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🌿</div>
+        NutriVita
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Plans</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html" class="nav-cta">Book Free Consult</a>
+      </nav>
+
+      <div class="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1920&q=80" alt="Fresh healthy food spread on table" loading="eager">
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge reveal">
+            <span>🌱</span> Certified Nutrition Experts
+          </div>
+          <h1 class="reveal stagger-1">
+            Transform Your Health Through
+            <span class="highlight">Expert Nutrition</span>
+          </h1>
+          <p class="reveal stagger-2">
+            Personalized meal plans, expert guidance, and sustainable results. Join thousands who have transformed their lives with NutriVita's evidence-based approach to wellness.
+          </p>
+          <div class="hero-buttons reveal stagger-3">
+            <a href="services.html" class="btn btn-primary">View Our Plans</a>
+            <a href="about.html" class="btn btn-secondary">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Stats -->
+      <div class="hero-float reveal-scale stagger-2">
+        <div class="hero-stat">
+          <span class="number">5K+</span>
+          <span class="label">Happy Clients</span>
+        </div>
+      </div>
+      <div class="hero-float reveal-scale stagger-3" style="right: 8%; bottom: 30%;">
+        <div class="hero-stat">
+          <span class="number">98%</span>
+          <span class="label">Success Rate</span>
+        </div>
+      </div>
+      <div class="hero-float reveal-scale stagger-4" style="right: 22%; bottom: 12%;">
+        <div class="hero-stat">
+          <span class="number">15+</span>
+          <span class="label">Expert Dietitians</span>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="scroll-indicator">
+        <div class="mouse"></div>
+        <span>Scroll Down</span>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label reveal">What We Offer</span>
+          <h2 class="section-title reveal stagger-1">Holistic Nutrition Solutions</h2>
+          <p class="section-subtitle reveal stagger-2">Our comprehensive approach combines science-backed nutrition with personalized care to help you achieve lasting health transformation.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card reveal stagger-1 tilt-card">
+            <div class="feature-icon"><span>🥗</span></div>
+            <h3>Personalized Meal Plans</h3>
+            <p>Custom-designed meal plans tailored to your dietary needs, preferences, and health goals. Updated weekly for variety.</p>
+          </div>
+
+          <div class="feature-card reveal stagger-2 tilt-card">
+            <div class="feature-icon"><span>📊</span></div>
+            <h3>Body Composition Analysis</h3>
+            <p>Advanced body composition tracking to monitor progress and adjust your nutrition plan for optimal results.</p>
+          </div>
+
+          <div class="feature-card reveal stagger-3 tilt-card">
+            <div class="feature-icon"><span>🏋️</span></div>
+            <h3>Fitness Nutrition</h3>
+            <p>Specialized nutrition plans for athletes and fitness enthusiasts to maximize performance and recovery.</p>
+          </div>
+
+          <div class="feature-card reveal stagger-1 tilt-card">
+            <div class="feature-icon"><span>🧘</span></div>
+            <h3>Mindful Eating</h3>
+            <p>Learn sustainable eating habits and develop a healthier relationship with food through mindfulness practices.</p>
+          </div>
+
+          <div class="feature-card reveal stagger-2 tilt-card">
+            <div class="feature-icon"><span>🩺</span></div>
+            <h3>Medical Nutrition Therapy</h3>
+            <p>Evidence-based nutrition therapy for diabetes, heart disease, PCOS, and other chronic conditions.</p>
+          </div>
+
+          <div class="feature-card reveal stagger-3 tilt-card">
+            <div class="feature-icon"><span>👨‍👩‍👧‍👦</span></div>
+            <h3>Family Nutrition</h3>
+            <p>Comprehensive family nutrition programs to establish healthy eating habits for every member of your household.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Preview Section -->
+    <section class="section bg-light">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image-wrapper reveal-left">
+            <div class="about-image">
+              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=80" alt="Dr. Sarah Mitchell - Lead Nutritionist at NutriVita Wellness" loading="lazy">
+            </div>
+            <div class="about-accent-box">
+              <span class="number" data-count="12" data-suffix="+">0</span>
+              <span class="label">Years Experience</span>
+            </div>
+          </div>
+
+          <div class="about-content reveal-right">
+            <span class="section-label">About NutriVita</span>
+            <h2>Where Science Meets Personalized Nutrition</h2>
+            <p>Founded by Dr. Sarah Mitchell, RDN, NutriVita Wellness has been at the forefront of evidence-based nutrition counseling for over a decade. We believe that proper nutrition is the foundation of a vibrant, healthy life.</p>
+            <p>Our team of certified dietitians and nutritionists work with you to create sustainable, enjoyable eating plans that fit your lifestyle — not the other way around.</p>
+
+            <div class="about-stats">
+              <div class="about-stat reveal stagger-1">
+                <span class="count" data-count="5000" data-suffix="+">0</span>
+                <span class="text">Clients Served</span>
+              </div>
+              <div class="about-stat reveal stagger-2">
+                <span class="count" data-count="98" data-suffix="%">0</span>
+                <span class="text">Satisfaction</span>
+              </div>
+              <div class="about-stat reveal stagger-3">
+                <span class="count" data-count="15" data-suffix="+">0</span>
+                <span class="text">Specialists</span>
+              </div>
+            </div>
+
+            <a href="about.html" class="btn btn-green mt-4 reveal stagger-4">Meet Our Team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label reveal">How It Works</span>
+          <h2 class="section-title reveal stagger-1">Your Journey to Better Health</h2>
+          <p class="section-subtitle reveal stagger-2">Getting started with NutriVita is simple. Four easy steps to transform your nutrition and wellbeing.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-card reveal stagger-1">
+            <div class="process-number">1</div>
+            <h3>Free Consultation</h3>
+            <p>Book a free 20-minute call to discuss your goals and see if we're the right fit for you.</p>
+          </div>
+          <div class="process-card reveal stagger-2">
+            <div class="process-number">2</div>
+            <h3>Health Assessment</h3>
+            <p>Complete a comprehensive health and dietary assessment with your assigned nutritionist.</p>
+          </div>
+          <div class="process-card reveal stagger-3">
+            <div class="process-number">3</div>
+            <h3>Custom Plan</h3>
+            <p>Receive your personalized nutrition plan, complete with meal guides and shopping lists.</p>
+          </div>
+          <div class="process-card reveal stagger-4">
+            <div class="process-number">4</div>
+            <h3>Ongoing Support</h3>
+            <p>Regular check-ins, plan adjustments, and 24/7 support throughout your journey.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Preview -->
+    <section class="section bg-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label reveal">Our Plans</span>
+          <h2 class="section-title reveal stagger-1">Choose Your Path to Wellness</h2>
+          <p class="section-subtitle reveal stagger-2">Flexible packages designed to meet your needs, whether you're just starting out or ready for a complete transformation.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Starter Plan -->
+          <div class="pricing-card reveal stagger-1">
+            <div class="pricing-header">
+              <h3>Starter</h3>
+              <p class="subtitle">Perfect for beginners</p>
+              <div class="pricing-amount">
+                <span class="currency">$</span>
+                <span class="price">79</span>
+                <span class="period">/month</span>
+              </div>
+            </div>
+            <ul class="pricing-features">
+              <li><span class="check">&#10003;</span> Initial nutrition assessment</li>
+              <li><span class="check">&#10003;</span> Personalized meal plan</li>
+              <li><span class="check">&#10003;</span> Bi-weekly check-ins</li>
+              <li><span class="check">&#10003;</span> Email support</li>
+              <li><span class="check">&#10003;</span> Recipe suggestions</li>
+            </ul>
+            <a href="services.html" class="btn btn-outline">Get Started</a>
+          </div>
+
+          <!-- Premium Plan -->
+          <div class="pricing-card featured reveal stagger-2">
+            <div class="pricing-badge">Popular</div>
+            <div class="pricing-header">
+              <h3>Premium</h3>
+              <p class="subtitle">Most popular choice</p>
+              <div class="pricing-amount">
+                <span class="currency">$</span>
+                <span class="price">149</span>
+                <span class="period">/month</span>
+              </div>
+            </div>
+            <ul class="pricing-features">
+              <li><span class="check">&#10003;</span> Everything in Starter</li>
+              <li><span class="check">&#10003;</span> Weekly 1-on-1 sessions</li>
+              <li><span class="check">&#10003;</span> Body composition tracking</li>
+              <li><span class="check">&#10003;</span> Grocery shopping guides</li>
+              <li><span class="check">&#10003;</span> Priority chat support</li>
+              <li><span class="check">&#10003;</span> Progress dashboard</li>
+            </ul>
+            <a href="services.html" class="btn btn-primary">Get Started</a>
+          </div>
+
+          <!-- Elite Plan -->
+          <div class="pricing-card reveal stagger-3">
+            <div class="pricing-header">
+              <h3>Elite</h3>
+              <p class="subtitle">Complete transformation</p>
+              <div class="pricing-amount">
+                <span class="currency">$</span>
+                <span class="price">279</span>
+                <span class="period">/month</span>
+              </div>
+            </div>
+            <ul class="pricing-features">
+              <li><span class="check">&#10003;</span> Everything in Premium</li>
+              <li><span class="check">&#10003;</span> Unlimited 1-on-1 sessions</li>
+              <li><span class="check">&#10003;</span> Fitness nutrition coaching</li>
+              <li><span class="check">&#10003;</span> Lab work interpretation</li>
+              <li><span class="check">&#10003;</span> 24/7 direct messaging</li>
+              <li><span class="check">&#10003;</span> Family meal planning</li>
+            </ul>
+            <a href="services.html" class="btn btn-outline">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Preview -->
+    <section class="section testimonials-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label reveal">Testimonials</span>
+          <h2 class="section-title reveal stagger-1">What Our Clients Say</h2>
+          <p class="section-subtitle reveal stagger-2">Real stories from real people who have transformed their health with NutriVita.</p>
+        </div>
+
+        <div class="testimonials-slider reveal">
+          <div class="testimonials-track">
+            <div class="testimonial-card">
+              <div class="testimonial-stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="testimonial-text">NutriVita completely changed my relationship with food. I lost 30 pounds in 4 months and I've never felt better. The meal plans are delicious and easy to follow!</p>
+              <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80" alt="Jennifer Adams" class="testimonial-avatar" loading="lazy">
+                <div class="testimonial-info">
+                  <h4>Jennifer Adams</h4>
+                  <p>Lost 30 lbs in 4 months</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <div class="testimonial-stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="testimonial-text">As a busy professional, I needed something that fits my schedule. My NutriVita dietitian created a plan that works perfectly with my lifestyle. Game changer!</p>
+              <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80" alt="Marcus Chen" class="testimonial-avatar" loading="lazy">
+                <div class="testimonial-info">
+                  <h4>Marcus Chen</h4>
+                  <p>Tech Executive</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <div class="testimonial-stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="testimonial-text">Managing my diabetes through nutrition seemed impossible until I found NutriVita. My A1C dropped from 8.2 to 6.1 in just 6 months. Thank you!</p>
+              <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&q=80" alt="Rachel Thompson" class="testimonial-avatar" loading="lazy">
+                <div class="testimonial-info">
+                  <h4>Rachel Thompson</h4>
+                  <p>Diabetes Management Client</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <div class="testimonial-stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="testimonial-text">The family nutrition plan was exactly what we needed. My kids are now excited about eating healthy, and family dinners have become something we all look forward to.</p>
+              <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&q=80" alt="Laura Fernandez" class="testimonial-avatar" loading="lazy">
+                <div class="testimonial-info">
+                  <h4>Laura Fernandez</h4>
+                  <p>Family Nutrition Client</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <div class="testimonial-stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="testimonial-text">As a competitive runner, nutrition is crucial for my performance. My NutriVita plan helped me shave 12 minutes off my marathon time. Incredible results!</p>
+              <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&q=80" alt="David Park" class="testimonial-avatar" loading="lazy">
+                <div class="testimonial-info">
+                  <h4>David Park</h4>
+                  <p>Marathon Runner</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <div class="testimonial-stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="testimonial-text">After years of yo-yo dieting, NutriVita taught me how to eat sustainably. I've maintained my goal weight for over a year now. This is the real deal!</p>
+              <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&q=80" alt="Sarah Kim" class="testimonial-avatar" loading="lazy">
+                <div class="testimonial-info">
+                  <h4>Sarah Kim</h4>
+                  <p>Weight Management Client</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-nav">
+          <button class="testimonial-prev" aria-label="Previous testimonials">&#8592;</button>
+          <button class="testimonial-next" aria-label="Next testimonials">&#8594;</button>
+        </div>
+        <div class="testimonial-dots"></div>
+
+        <div class="text-center mt-4 reveal">
+          <a href="testimonials.html" class="btn btn-green">Read All Stories</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Preview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label reveal">From Our Blog</span>
+          <h2 class="section-title reveal stagger-1">Nutrition Insights & Tips</h2>
+          <p class="section-subtitle reveal stagger-2">Stay informed with the latest in nutrition science and practical wellness advice from our experts.</p>
+        </div>
+
+        <div class="blog-grid">
+          <article class="blog-card reveal stagger-1">
+            <div class="blog-card-image">
+              <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Colorful healthy bowl of vegetables and grains" loading="lazy">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span>Jan 15, 2026</span>
+                <span>5 min read</span>
+              </div>
+              <h3>10 Superfoods to Boost Your Immune System</h3>
+              <p>Discover the power-packed foods that can naturally strengthen your immunity and keep you healthy year-round.</p>
+              <a href="#" class="blog-card-link">Read More &rarr;</a>
+            </div>
+          </article>
+
+          <article class="blog-card reveal stagger-2">
+            <div class="blog-card-image">
+              <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=600&q=80" alt="Healthy meal preparation with fresh ingredients" loading="lazy">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span>Jan 8, 2026</span>
+                <span>7 min read</span>
+              </div>
+              <h3>Meal Prep 101: Save Time and Eat Healthy</h3>
+              <p>Your complete guide to weekly meal prep that saves time, money, and ensures you always have nutritious meals ready.</p>
+              <a href="#" class="blog-card-link">Read More &rarr;</a>
+            </div>
+          </article>
+
+          <article class="blog-card reveal stagger-3">
+            <div class="blog-card-image">
+              <img src="https://images.unsplash.com/photo-1505576399279-0d06b6b0b28c?w=600&q=80" alt="Person jogging in nature at sunrise" loading="lazy">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span>Dec 28, 2025</span>
+                <span>6 min read</span>
+              </div>
+              <h3>The Connection Between Nutrition & Exercise</h3>
+              <p>Understanding how to fuel your workouts properly can dramatically improve your fitness results and recovery time.</p>
+              <a href="#" class="blog-card-link">Read More &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <h2 class="reveal">Ready to Transform Your Health?</h2>
+        <p class="reveal stagger-1">Book your free consultation today and take the first step toward a healthier, happier you. No commitment required.</p>
+        <div class="reveal stagger-2">
+          <a href="contact.html" class="btn btn-primary">Book Free Consultation</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="color: white;">
+            <div class="logo-icon">🌿</div>
+            NutriVita
+          </a>
+          <p>Expert nutrition counseling and personalized diet plans. Transform your health with evidence-based nutrition science and compassionate care.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="Twitter">tw</a>
+            <a href="#" aria-label="LinkedIn">li</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Our Plans</a>
+            <a href="testimonials.html">Testimonials</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Services</h4>
+          <div class="footer-links">
+            <a href="services.html">Meal Planning</a>
+            <a href="services.html">Weight Management</a>
+            <a href="services.html">Sports Nutrition</a>
+            <a href="services.html">Medical Nutrition</a>
+            <a href="services.html">Family Plans</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="tel:+15559876543">+1 (555) 987-6543</a>
+            <a href="mailto:hello@nutrivita.com">hello@nutrivita.com</a>
+            <a href="#">742 Wellness Blvd, Suite 200<br>San Francisco, CA 94102</a>
+            <a href="#">Mon-Fri: 8am - 7pm</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 NutriVita Wellness. All rights reserved. | <a href="#" style="color: var(--primary-lighter);">Privacy Policy</a> | <a href="#" style="color: var(--primary-lighter);">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
